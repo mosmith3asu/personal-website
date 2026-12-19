@@ -1,0 +1,38 @@
+---
+/**
+ * Project image, or a generated cover when no image is set yet: a small
+ * deterministic node graph seeded by the project's id.
+ */
+interface Props { id: string; title: string; image?: string; alt?: string; large?: boolean }
+const { id, title, image, alt, large = false } = Astro.props;
+import { url } from '../lib/url';
+
+let seed = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
+const pts = Array.from({ length: 11 }, () => ({ x: 20 + rand() * 360, y: 20 + rand() * 185 }));
+const edges: [number, number][] = [];
+pts.forEach((a, i) => pts.forEach((b, j) => { if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 120) edges.push([i, j]); }));
+const initials = title.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+<div class:list={['cover', { 'cover--large': large }]}>
+  {image ? (
+    <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
+  ) : (
+    <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {edges.map(([i, j]) => <line x1={pts[i].x} y1={pts[i].y} x2={pts[j].x} y2={pts[j].y} />)}
+      {pts.map((p, i) => <circle cx={p.x} cy={p.y} r={i % 4 === 0 ? 6 : 3.5} class={i % 4 === 0 ? 'lead' : ''} />)}
+      <text x="372" y="205" text-anchor="end">{initials}</text>
+    </svg>
+  )}
+</div>
+
+<style>
+  .cover { aspect-ratio: 16 / 9; overflow: hidden; border-radius: calc(var(--radius) - 4px); background: radial-gradient(120% 120% at 0% 0%, var(--accent-soft), var(--surface-2) 70%); }
+  .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .cover svg { width: 100%; height: 100%; display: block; transition: transform .6s var(--ease); }
+  .cover line { stroke: var(--text-muted); stroke-width: 1; opacity: .35; }
+  .cover circle { fill: var(--text-muted); opacity: .55; }
+  .cover circle.lead { fill: var(--accent); opacity: 1; }
+  .cover text { font: 700 44px var(--font-sans); fill: var(--accent); opacity: .22; letter-spacing: -0.04em; }
+  :global(.card:hover) .cover img, :global(.card:hover) .cover svg { transform: scale(1.04); }
+</style>

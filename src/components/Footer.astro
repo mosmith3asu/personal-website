@@ -1,0 +1,52 @@
+---
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { site, nav } from '../site.config';
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <BrandMark size={44} label="" />
+      <div>
+        <strong>{site.name}</strong>
+        <p class="muted">{site.title}</p>
+      </div>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="site-footer__links">
+        {nav.map((n) => <li><a href={url(n.href)}>{n.label}</a></li>)}
+        <li><a href={url('news')}>News</a></li>
+      </ul>
+    </nav>
+    <ul class="socials" aria-label="Contact and profiles">
+      <li><a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a></li>
+      {site.links.scholar && <li><a href={site.links.scholar} aria-label="Google Scholar"><Icon name="scholar" size={20} /></a></li>}
+      {site.links.github && <li><a href={site.links.github} aria-label="GitHub"><Icon name="github" size={20} /></a></li>}
+      {site.links.linkedin && <li><a href={site.links.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a></li>}
+    </ul>
+  </div>
+  <div class="container site-footer__base muted">
+    <span>© {year} {site.name}</span>
+    <span>Built with Astro · <a href="https://github.com/mosmith3asu/personal-website">Source</a></span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 4rem; border-top: 1px solid var(--border); background: var(--surface); font-size: .95rem; }
+  .site-footer__inner { display: grid; grid-template-columns: 1.4fr 2fr auto; gap: 2rem; align-items: center; padding-block: 2.5rem; }
+  .site-footer__brand { display: flex; gap: 1rem; align-items: center; }
+  .site-footer__brand p { margin: 0; font-size: .88rem; }
+  .site-footer__links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; padding: 0; margin: 0; }
+  .site-footer__links a { text-decoration: none; color: var(--text-muted); }
+  .site-footer__links a:hover { color: var(--text); }
+  .socials { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+  .socials a {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    border: 1px solid var(--border); color: var(--text-muted); background: var(--bg); transition: all .2s var(--ease);
+  }
+  .socials a:hover { color: var(--accent-strong); border-color: var(--accent); transform: translateY(-2px); }
+  .site-footer__base { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; padding-block: 1.25rem; border-top: 1px solid var(--border); font-size: .85rem; }
+  @media (max-width: 820px) { .site-footer__inner { grid-template-columns: 1fr; } }
+</style>

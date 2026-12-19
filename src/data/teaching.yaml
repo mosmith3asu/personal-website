@@ -1,0 +1,67 @@
+# Teaching, mentoring, and lectures. Each entry needs a unique id.
+- id: egr611-guest-lecture
+  date: Oct 2025
+  sortDate: 2025-10-01
+  category: lecture
+  title: EGR 611 Complex Systems Engineering, Guest Lecturer
+  description: Gave two graduate guest lectures covering linear programming, constrained and unconstrained optimization, and midterm review.
+- id: ms-applied-project-2025
+  date: Jul 2025
+  sortDate: 2025-07-02
+  category: graduate
+  title: MS Applied Project Mentor
+  description: Supported a student in ROS, robot control (Fetch), and human subject research in fulfillment of MS degree requirements.
+- id: furi-2025
+  date: Jul 2025
+  sortDate: 2025-07-01
+  category: undergraduate
+  title: Fulton Undergraduate Research Initiative (FURI) Mentor
+  description: Supported one student in proposal writing, deep ML/RL, and presentation at the 2025 ASU Fulton Research Symposium.
+- id: python-oop-lecture
+  date: Oct 2024
+  sortDate: 2024-10-01
+  category: lecture
+  title: Python Object-Oriented Programming, Invited Lecturer
+  description: Invited to lecture on Python programming principles at ASU's MSN Robotics Workshop Series.
+- id: scene-2024
+  date: Jan 2024
+  sortDate: 2024-01-02
+  category: high-school
+  title: SCience and ENgineering Experience (SCENE) Mentor
+  description: Supported one high school student in human subject research, statistics, and presentation at the 2024 SCENE Science Fair.
+- id: ghost-lab-volunteer
+  date: Jan 2024
+  sortDate: 2024-01-01
+  category: undergraduate
+  title: GHOST Lab Volunteer Mentor
+  description: Supported two students in robotic sensing and control, ROS, motion capture, and networking during the setup of ASU's GHOST Lab.
+- id: more-2023
+  date: Jul 2023
+  sortDate: 2023-07-01
+  category: graduate
+  title: Master's Opportunity for Research in Engineering (MORE) Mentor
+  description: Supported a student in HRI for manufacturing, augmented reality, robot control (UR5), human subject research, and presentation at the Fall 2022 ASU Fulton Research Symposium.
+- id: ms-applied-project-2022
+  date: Jan 2022
+  sortDate: 2022-01-01
+  category: graduate
+  title: MS Applied Project Mentor
+  description: Supported a student in HRI for manufacturing, robot control (UR5), game theory, and human subject research in fulfillment of MS degree requirements.
+- id: egr556-guest-lecture
+  date: Sep 2021
+  sortDate: 2021-09-01
+  category: lecture
+  title: EGR 556 System Control and Optimization, Guest Lecturer
+  description: Gave a graduate lecture reviewing state-space modeling, transfer functions, transient responses, and types of stability.
+- id: personal-tutor
+  date: Feb 2021 – 2024
+  sortDate: 2021-02-01
+  category: tutoring
+  title: Personal Tutor
+  description: Provided individual support to graduate and undergraduate STEM students, and group tutoring in K-12 afterschool programs (Study Smart Tutors Inc).
+- id: peralta-studio
+  date: Sep 2019
+  sortDate: 2019-09-01
+  category: undergraduate
+  title: Peralta Studio Embedded Systems Mentor
+  description: Supported students in EGR 311 Embedded Systems Engineering with PCB design, manufacturing, and assembly.

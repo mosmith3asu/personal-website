@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCover from './ProjectCover.astro';
+import { url } from '../lib/url';
+interface Props { project: CollectionEntry<'projects'>; index?: number }
+const { project: p, index = 0 } = Astro.props;
+const filters = [...p.data.tools, ...p.data.topics].join('|');
+---
+<article class="card project" data-reveal data-filter-item data-filters={filters} style={`--reveal-delay:${(index % 3) * 70}ms`}>
+  <ProjectCover id={p.id} title={p.data.title} image={p.data.image} alt={p.data.imageAlt} />
+  <div class="project__body">
+    <div class="project__status">
+      {p.data.status === 'ongoing' ? <span class="tag tag--accent">● Ongoing</span> : null}
+      {p.data.topics.slice(0, 2).map((t) => <span class="tag">{t}</span>)}
+    </div>
+    <h3><a class="stretched" href={url(`research/${p.id}`)}>{p.data.title}</a></h3>
+    <p class="muted">{p.data.summary}</p>
+    <ul class="tags" aria-label="Tools">
+      {p.data.tools.map((t) => <li class="tag">{t}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project { display: flex; flex-direction: column; padding: .6rem; }
+  .project__body { padding: 1rem .6rem .6rem; display: flex; flex-direction: column; flex: 1; }
+  .project__status { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .project h3 { margin-bottom: .45rem; }
+  .project h3 a { text-decoration: none; }
+  .project p { font-size: .95rem; flex: 1; }
+  .stretched::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+</style>

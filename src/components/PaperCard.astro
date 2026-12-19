@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { toBibtex } from '../lib/bibtex';
+interface Props { paper: CollectionEntry<'publications'>; compact?: boolean }
+const { paper, compact = false } = Astro.props;
+const p = paper.data;
+const me = 'M. O. Smith';
+const statusLabel = { published: '', accepted: 'Accepted', 'in-review': 'In review' }[p.status];
+const typeLabel = { journal: 'Journal', conference: 'Conference', workshop: 'Workshop', preprint: 'Preprint' }[p.type];
+const filters = [String(p.year), typeLabel, ...p.topics].join('|');
+---
+<article class="card paper" id={paper.id} data-reveal data-filter-item data-filters={filters}>
+  <div class="paper__year" aria-hidden="true">{p.year}</div>
+  <div class="paper__main">
+    <div class="paper__badges">
+      <span class="tag">{p.venueShort}</span>
+      <span class="tag">{typeLabel}</span>
+      {statusLabel && <span class="tag tag--accent">{statusLabel}</span>}
+      {p.award && <span class="tag tag--accent award"><Icon name="award" size={12} /> {p.award}</span>}
+    </div>
+    <h3>{p.links.paper ? <a href={p.links.paper}>{p.title}</a> : p.title}</h3>
+    <p class="paper__authors">
+      {p.authors.map((a, i) => (
+        <>{a === me ? <strong>{a}</strong> : a}{i < p.authors.length - 1 ? ', ' : ''}</>
+      ))}
+    </p>
+    {!compact && <p class="paper__venue muted">{p.venue}{p.volume ? `, vol. ${p.volume}` : ''}{p.pages ? `, pp. ${p.pages}` : ''}, {p.year}</p>}
+    {!compact && (
+      <div class="paper__actions">
+        {p.links.paper && <a class="btn btn--sm" href={p.links.paper}><Icon name="doc" /> Paper</a>}
+        {p.links.doi && <a class="btn btn--sm" href={p.links.doi}><Icon name="external" /> DOI</a>}
+        {p.links.code && <a class="btn btn--sm" href={p.links.code}><Icon name="github" /> Code</a>}
+        <button class="btn btn--sm" type="button" data-copy={toBibtex(paper)}><Icon name="copy" /> <span>BibTeX</span></button>
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .paper { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding: 1.4rem 1.5rem; }
+  .paper__year { font-family: var(--font-mono); font-weight: 600; font-size: .95rem; color: var(--accent-strong); padding-top: .15rem; }
+  .paper__badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+  .award { display: inline-flex; align-items: center; gap: .3rem; }
+  .paper h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+  .paper h3 a { text-decoration: none; }
+  .paper h3 a:hover { text-decoration: underline; }
+  .paper__authors { margin: 0 0 .2rem; font-size: .94rem; }
+  .paper__authors strong { color: var(--text); font-weight: 650; }
+  .paper__venue { font-size: .9rem; font-style: italic; margin-bottom: .9rem; }
+  .paper__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  :global(.btn--sm) { padding: .45rem .8rem; font-size: .84rem; }
+  @media (max-width: 560px) { .paper { grid-template-columns: 1fr; gap: .25rem; } }
+</style>

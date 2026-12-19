@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+
+const art = (await getCollection('art')).sort((a, b) => a.data.order - b.data.order);
+// Outdoor photos: drop files into public/images/personal/ and list them here.
+const outdoorPhotos: { src: string; alt: string }[] = [];
+---
+<Base title="Personal" description="Outdoors and art: the person behind the research.">
+  <header class="container page-header">
+    <p class="eyebrow">Outdoors · Art</p>
+    <h1>Personal</h1>
+    <p>The person behind the research.</p>
+  </header>
+
+  <section class="container section--tight outdoors">
+    <div data-reveal>
+      <h2>Outdoors</h2>
+      <p>
+        I have always loved rock climbing, camping, hiking, and most of all backpacking. I have backpacked in Colorado,
+        California, and Arizona, and I'll keep that tradition going as long as I can. I believe being outdoors is the key to a
+        good life and a balanced mind.
+      </p>
+    </div>
+    <div class="photos" data-reveal>
+      {outdoorPhotos.length
+        ? outdoorPhotos.map((p) => <img src={url(p.src)} alt={p.alt} loading="lazy" />)
+        : ['Colorado', 'California', 'Arizona'].map((s) => <div class="photo-placeholder"><span>{s}</span></div>)}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head" data-reveal>
+      <div><h2>Art</h2><p class="muted">Drawings and paintings. Select a piece to read its story.</p></div>
+    </div>
+    <ul class="gallery">
+      {art.map((a, i) => (
+        <li data-reveal style={`--reveal-delay:${(i % 4) * 60}ms`}>
+          <button class="art card" type="button" data-art={a.id} aria-haspopup="dialog">
+            <span class="art__frame">
+              {a.data.image ? <img src={url(a.data.image)} alt="" loading="lazy" /> : <span class="art__placeholder" aria-hidden="true">{a.data.title[0]}</span>}
+            </span>
+            <span class="art__title">{a.data.title}</span>
+          </button>
+          <template data-art-detail={a.id}>
+            {a.data.image && <img src={url(a.data.image)} alt={a.data.title} />}
+            <h3>{a.data.title}</h3>
+            <p>{a.data.caption}</p>
+            {a.data.creditUrl && <p class="muted">Reference: <a href={a.data.creditUrl}>{a.data.creditLabel}</a></p>}
+          </template>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <dialog class="lightbox" data-lightbox aria-label="Artwork details">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="Close">×</button>
+    <div data-lightbox-body></div>
+    <div class="lightbox__nav">
+      <button class="btn btn--sm" type="button" data-lightbox-step="-1">← Previous</button>
+      <button class="btn btn--sm" type="button" data-lightbox-step="1">Next →</button>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const body = dialog.querySelector<HTMLElement>('[data-lightbox-body]')!;
+  const ids = [...document.querySelectorAll<HTMLButtonElement>('[data-art]')].map((b) => b.dataset.art!);
+  let current = 0;
+  const show = (i: number) => {
+    current = (i + ids.length) % ids.length;
+    const tpl = document.querySelector<HTMLTemplateElement>(`[data-art-detail="${ids[current]}"]`)!;
+    body.replaceChildren(tpl.content.cloneNode(true));
+  };
+  document.querySelectorAll<HTMLButtonElement>('[data-art]').forEach((b, i) =>
+    b.addEventListener('click', () => { show(i); dialog.showModal(); }));
+  dialog.querySelector('[data-lightbox-close]')!.addEventListener('click', () => dialog.close());
+  dialog.querySelectorAll<HTMLButtonElement>('[data-lightbox-step]').forEach((b) =>
+    b.addEventListener('click', () => show(current + Number(b.dataset.lightboxStep))));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+
+<style>
+  .outdoors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem; align-items: center; }
+  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+  .photos img, .photo-placeholder { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; border-radius: var(--radius); }
+  .photo-placeholder { display: grid; place-items: end start; padding: .9rem; background: linear-gradient(160deg, var(--accent-soft), var(--surface-2)); color: var(--text-muted); font-family: var(--font-mono); font-size: .8rem; }
+  .photos > :nth-child(2) { transform: translateY(1.5rem); }
+  @media (max-width: 860px) { .outdoors { grid-template-columns: 1fr; } }
+
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; }
+  .art { width: 100%; padding: .6rem; text-align: left; font: inherit; color: inherit; cursor: zoom-in; display: grid; gap: .6rem; }
+  .art__frame { display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border-radius: calc(var(--radius) - 4px); background: var(--surface-2); }
+  .art__frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+  .art:hover .art__frame img { transform: scale(1.04); }
+  .art__placeholder { font-size: 4rem; font-weight: 800; color: var(--accent); opacity: .25; }
+  .art__title { font-weight: 600; padding: 0 .3rem .2rem; }
+
+  .lightbox { width: min(720px, calc(100% - 2rem)); padding: 2rem; border: 1px solid var(--border); border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: var(--shadow-lg); }
+  .lightbox::backdrop { background: rgb(10 12 16 / 70%); backdrop-filter: blur(4px); }
+  .lightbox :global(img) { max-height: 60vh; width: auto; margin: 0 auto 1.25rem; border-radius: var(--radius-sm); }
+  .lightbox__close { position: absolute; top: .75rem; right: .9rem; border: 0; background: none; font-size: 1.8rem; line-height: 1; color: var(--text-muted); cursor: pointer; }
+  .lightbox__nav { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+</style>

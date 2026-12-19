@@ -1,0 +1,190 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BrandMark from '../components/BrandMark.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import PaperCard from '../components/PaperCard.astro';
+import NewsTimeline from '../components/NewsTimeline.astro';
+import CptDemo from '../components/CptDemo.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+
+const news = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 5);
+const projects = (await getCollection('projects', (p) => p.data.featured)).sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id)).slice(0, 3);
+
+const highlights = [
+  { value: 'ICML', label: 'Main-conference paper, 2025' },
+  { value: 'ACM THRI', label: 'Journal article, 2025' },
+  { value: 'RO-MAN', label: 'Best Student Paper Finalist, 2024' },
+  { value: 'NSF NRT', label: 'Smart Cities fellowship' },
+  { value: 'AFOSR', label: 'Trust & Influence funding' },
+];
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <canvas class="hero__canvas" data-network aria-hidden="true"></canvas>
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">{site.title}</p>
+        <h1>Hi, I'm Mason.<br /><span class="hero__accent">{site.tagline}</span></h1>
+        <p class="lead">
+          PhD candidate at Arizona State University working where human-robot interaction, multi-agent reinforcement learning,
+          and cognitive science meet.
+        </p>
+        <p class="hero__open"><span class="pulse" aria-hidden="true"></span>{site.openTo}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={url('research')}>See my research <Icon name="arrow" /></a>
+          <a class="btn" href={url('cv')}><Icon name="doc" /> CV</a>
+          <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" /> Get in touch</a>
+        </div>
+      </div>
+      <div class="hero__mark" aria-hidden="true">
+        <div class="hero__halo"></div>
+        <BrandMark size={300} label="" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section class="container highlights" aria-label="Highlights">
+    <ul>
+      {highlights.map((h, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 60}ms`}><strong>{h.value}</strong><span>{h.label}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- About -->
+  <section class="container section about" id="about">
+    <div data-reveal>
+      <p class="eyebrow">About</p>
+      <h2>Trustworthy autonomy for real people</h2>
+    </div>
+    <div class="about__text" data-reveal>
+      <p>
+        I am a PhD candidate in Systems Engineering at the School of Manufacturing Systems and Networks at Arizona State
+        University. My research lies at the intersection of human-robot interaction (HRI), AI, and human factors. I develop
+        algorithms that integrate cognitive decision models into multi-agent reinforcement learning frameworks, so that
+        autonomous agents can work with possibly biased humans in an effective and trustworthy way. For the past five years
+        I have been the HRI team lead in the Robotics and Intelligent SystEms (RISE) Laboratory.
+      </p>
+      <p>
+        I received a BSE in Engineering (Robotics) and a BS in Human Systems Engineering in 2020, and an MS in Engineering in
+        2021. My work has been supported by the NSF National Research Traineeship (NRT) Citizen-Centered Smart Cities &amp;
+        Smart Living fellowship and by the US Air Force Office of Scientific Research (AFOSR) Trust &amp; Influence program.
+      </p>
+      <ul class="tags" aria-label="Research keywords">
+        {site.keywords.map((k) => <li class="tag tag--accent">{k}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Featured research -->
+  <section class="container section section--tight">
+    <div class="section-head" data-reveal>
+      <div><p class="eyebrow">Selected research</p><h2>What I'm building</h2></div>
+      <a class="btn" href={url('research')}>All projects <Icon name="arrow" /></a>
+    </div>
+    <div class="grid grid--3">
+      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+
+  <!-- Interactive -->
+  <section class="container section section--tight" id="demo">
+    <CptDemo />
+  </section>
+
+  <!-- Publications + News -->
+  <section class="container section split">
+    <div>
+      <div class="section-head" data-reveal>
+        <div><p class="eyebrow">Recent publications</p><h2>Papers</h2></div>
+        <a class="btn" href={url('publications')}>All papers <Icon name="arrow" /></a>
+      </div>
+      <div class="grid">
+        {pubs.map((p) => <PaperCard paper={p} compact />)}
+      </div>
+    </div>
+    <div>
+      <div class="section-head" data-reveal>
+        <div><p class="eyebrow">News</p><h2>Latest</h2></div>
+        <a class="btn" href={url('news')}>Archive <Icon name="arrow" /></a>
+      </div>
+      <NewsTimeline items={news} />
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="container section section--tight">
+    <div class="cta card" data-reveal>
+      <BrandMark size={64} label="" />
+      <div>
+        <h2>Let's work together</h2>
+        <p class="muted">I'm happy to talk about roles, collaborations, or anything in human-centered AI.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a>
+        <a class="btn" href={site.links.scholar}><Icon name="scholar" /> Google Scholar</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initNetwork } from '../scripts/network';
+  const c = document.querySelector<HTMLCanvasElement>('[data-network]');
+  if (c) initNetwork(c);
+</script>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(3.5rem, 10vw, 7.5rem) clamp(3rem, 7vw, 5rem); }
+  .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%); }
+  .hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .hero h1 { margin-bottom: 1.25rem; }
+  .hero__accent {
+    display: inline-block; margin-top: .4rem; font-size: .62em; line-height: 1.2; letter-spacing: -0.025em; color: var(--text-muted);
+  }
+  .hero .lead { margin-bottom: 1rem; }
+  .hero__open { display: flex; align-items: center; gap: .6rem; font-size: .95rem; font-weight: 500; margin-bottom: 1.75rem; }
+  .pulse { position: relative; width: 10px; height: 10px; flex: none; border-radius: 50%; background: #22c55e; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: pulse 2s var(--ease) infinite; }
+  }
+  @keyframes pulse { to { transform: scale(2.6); opacity: 0; } }
+  .hero__mark { position: relative; display: grid; place-items: center; }
+  .hero__mark :global(.brand-mark) { position: relative; width: min(100%, 320px); height: auto; filter: drop-shadow(0 20px 40px color-mix(in srgb, var(--accent) 25%, transparent)); }
+  .hero__halo { position: absolute; width: 85%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%); }
+  @media (max-width: 860px) {
+    .hero__inner { grid-template-columns: 1fr; }
+    .hero__mark { order: -1; justify-items: start; }
+    .hero__mark :global(.brand-mark) { width: 120px; }
+    .hero__halo { display: none; }
+  }
+
+  .highlights ul {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; list-style: none; margin: 0; padding: 0;
+    background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .highlights li { display: grid; gap: .15rem; padding: 1.1rem 1.25rem; background: var(--bg); }
+  .highlights strong { font-size: 1.15rem; letter-spacing: -0.02em; color: var(--accent-strong); }
+  .highlights span { font-size: .84rem; color: var(--text-muted); line-height: 1.35; }
+  @media (max-width: 900px) { .highlights ul { grid-template-columns: repeat(2, 1fr); } .highlights li:last-child { grid-column: 1 / -1; } }
+
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; }
+  .about__text p { font-size: 1.08rem; }
+  .about__text .tags { margin-top: 1.5rem; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 1rem; } }
+
+  .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  @media (max-width: 980px) { .split { grid-template-columns: 1fr; } }
+
+  .cta { display: grid; grid-template-columns: auto 1fr auto; gap: 1.75rem; align-items: center; padding: clamp(1.5rem, 4vw, 2.5rem); }
+  .cta:hover { transform: none; }
+  .cta h2 { margin-bottom: .25rem; }
+  .cta p { margin: 0; }
+  @media (max-width: 860px) { .cta { grid-template-columns: 1fr; } }
+</style>

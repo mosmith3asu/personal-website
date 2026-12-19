@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/url';
+interface Props { items: CollectionEntry<'news'>[] }
+const { items } = Astro.props;
+const labels: Record<string, string> = {
+  publication: 'Paper', talk: 'Talk', award: 'Award', milestone: 'Milestone', mentoring: 'Mentoring', release: 'Release', service: 'Service',
+};
+---
+<ol class="timeline">
+  {items.map((n, i) => (
+    <li class="timeline__item" data-reveal style={`--reveal-delay:${Math.min(i, 6) * 60}ms`}>
+      <span class="timeline__dot" aria-hidden="true"></span>
+      <div class="timeline__meta">
+        <time datetime={n.data.date.toISOString().slice(0, 10)}>{formatDate(n.data.date)}</time>
+        <span class:list={['tag', { 'tag--accent': ['publication', 'award'].includes(n.data.category) }]}>{labels[n.data.category]}</span>
+      </div>
+      <p class="timeline__title">
+        {n.data.title}
+        {n.data.link && <> <a href={n.data.link}>{n.data.linkLabel ?? 'Link'} ↗</a></>}
+      </p>
+      {n.body?.trim() && <div class="timeline__body muted" set:html={n.rendered?.html} />}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.75rem; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: .4rem; top: .5rem; bottom: .5rem; width: 2px; background: linear-gradient(var(--accent), var(--border) 60%); border-radius: 2px; }
+  .timeline__item { position: relative; padding-bottom: 1.75rem; }
+  .timeline__item:last-child { padding-bottom: 0; }
+  .timeline__dot { position: absolute; left: -1.75rem; top: .45rem; width: 14px; height: 14px; margin-left: .1rem; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .timeline__meta { display: flex; align-items: center; gap: .6rem; margin-bottom: .2rem; font-family: var(--font-mono); font-size: .8rem; color: var(--text-muted); }
+  .timeline__title { margin: 0; font-weight: 500; max-width: 75ch; }
+  .timeline__body { font-size: .95rem; margin-top: .35rem; }
+</style>

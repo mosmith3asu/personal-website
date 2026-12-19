@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mosmith3asu.github.io/personal-website/sitemap.xml
