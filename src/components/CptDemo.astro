@@ -1,0 +1,104 @@
+---
+/**
+ * Interactive explainer: how Cumulative Prospect Theory (CPT) changes a choice
+ * that a "rational" expected-value model gets wrong. Mirrors the puddle
+ * shortcut in Risky Overcooked.
+ */
+---
+<section class="cpt card" data-cpt aria-labelledby="cpt-title">
+  <div class="cpt__intro">
+    <p class="eyebrow">Interactive · My research in one decision</p>
+    <h2 id="cpt-title">Would you cut through the puddle?</h2>
+    <p class="muted">
+      A shortcut saves <strong>+10</strong> seconds, but you might slip and lose <strong>20</strong>. An expected-value
+      model assumes every partner reasons the same way. People don't: we overweight rare events and feel losses more than
+      gains. Move the sliders to see how a robot that models this would predict your choice.
+    </p>
+    <div class="cpt__presets" role="group" aria-label="Presets">
+      <button class="chip" type="button" data-preset="rational">Rational</button>
+      <button class="chip" type="button" data-preset="averse" aria-pressed="true">Risk-averse</button>
+      <button class="chip" type="button" data-preset="seeking">Risk-seeking</button>
+    </div>
+  </div>
+
+  <div class="cpt__body">
+    <div class="cpt__controls">
+      <label>
+        <span>Chance of slipping <output data-out="p"></output></span>
+        <input type="range" min="0.02" max="0.6" step="0.01" value="0.2" data-param="p" />
+      </label>
+      <label>
+        <span>Loss aversion λ <output data-out="lambda"></output></span>
+        <input type="range" min="0.5" max="3" step="0.05" value="2.25" data-param="lambda" />
+      </label>
+      <label>
+        <span>Probability distortion γ <output data-out="gamma"></output></span>
+        <input type="range" min="0.3" max="1" step="0.01" value="0.61" data-param="gamma" />
+      </label>
+
+      <div class="cpt__verdicts" aria-live="polite">
+        <div class="verdict">
+          <span class="verdict__label">Expected-value model</span>
+          <strong data-verdict="ev"></strong>
+          <span class="verdict__score" data-score="ev"></span>
+        </div>
+        <div class="verdict verdict--cpt">
+          <span class="verdict__label">Risk-sensitive (CPT) model</span>
+          <strong data-verdict="cpt"></strong>
+          <span class="verdict__score" data-score="cpt"></span>
+        </div>
+      </div>
+      <p class="cpt__note" data-note></p>
+    </div>
+
+    <div class="cpt__plots">
+      <figure>
+        <svg viewBox="0 0 220 180" data-plot="w" role="img" aria-label="Probability weighting curve"></svg>
+        <figcaption>Perceived vs. true probability</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 220 180" data-plot="v" role="img" aria-label="Value function"></svg>
+        <figcaption>How outcomes feel (value function)</figcaption>
+      </figure>
+    </div>
+  </div>
+  <noscript><p class="muted">Turn on JavaScript to try the interactive model.</p></noscript>
+</section>
+
+<script>
+  import { initCpt } from '../scripts/cpt';
+  document.querySelectorAll<HTMLElement>('[data-cpt]').forEach(initCpt);
+</script>
+
+<style>
+  .cpt { padding: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: 2rem; }
+  .cpt:hover { transform: none; }
+  .cpt h2 { margin-bottom: .6rem; }
+  .cpt__intro p.muted { max-width: 70ch; }
+  .cpt__presets { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cpt__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem; align-items: start; }
+  .cpt__controls { display: grid; gap: 1.1rem; }
+  .cpt__controls label { display: grid; gap: .4rem; font-size: .92rem; font-weight: 500; }
+  .cpt__controls label span { display: flex; justify-content: space-between; }
+  .cpt__controls output { font-family: var(--font-mono); font-size: .85rem; color: var(--accent-strong); }
+  input[type='range'] { width: 100%; accent-color: var(--accent); }
+  .cpt__verdicts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .5rem; }
+  .verdict { display: grid; gap: .15rem; padding: .9rem 1rem; border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border); }
+  .verdict--cpt { border-color: var(--accent); }
+  .verdict__label { font-size: .75rem; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .04em; }
+  .verdict strong { font-size: 1.1rem; }
+  .verdict__score { font-family: var(--font-mono); font-size: .78rem; color: var(--text-muted); }
+  .cpt__note { margin: 0; font-size: .92rem; min-height: 3em; }
+  .cpt__plots { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .cpt__plots figure { margin: 0; padding: .75rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .cpt__plots figcaption { font-size: .78rem; color: var(--text-muted); text-align: center; margin-top: .25rem; }
+  .cpt__plots svg { width: 100%; height: auto; overflow: visible; }
+  .cpt__plots :global(.axis) { stroke: var(--border); stroke-width: 1; }
+  .cpt__plots :global(.ref) { stroke: var(--text-muted); stroke-dasharray: 3 3; stroke-width: 1; fill: none; opacity: .6; }
+  .cpt__plots :global(.curve) { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .cpt__plots :global(.dot) { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+  .cpt__plots :global(.guide) { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
+  .cpt__plots :global(text) { font: 9px var(--font-mono); fill: var(--text-muted); }
+  @media (max-width: 900px) { .cpt__body { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .cpt__plots, .cpt__verdicts { grid-template-columns: 1fr; } }
+</style>

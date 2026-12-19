@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
+---
+<Base title={d.title} description={d.summary}>
+  <article class="container project-page">
+    <a class="back" href={url('research')}><Icon name="back" /> All research</a>
+    <header>
+      <div class="badges">
+        {d.status === 'ongoing' && <span class="tag tag--accent">● Ongoing research</span>}
+        {d.topics.map((t) => <span class="tag">{t}</span>)}
+      </div>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </header>
+
+    <div class="layout">
+      <div>
+        <ProjectCover id={project.id} title={d.title} image={d.image} alt={d.imageAlt} large />
+        <div class="prose body"><Content /></div>
+      </div>
+      <aside class="card meta">
+        <h2 class="meta__h">Tools</h2>
+        <ul class="tags">{d.tools.map((t) => <li class="tag">{t}</li>)}</ul>
+        <h2 class="meta__h">Code</h2>
+        {d.github ? (
+          <a class="btn" href={d.github}><Icon name="github" /> View on GitHub {repo && <span class="stars" data-gh-stars={repo} hidden></span>}</a>
+        ) : (
+          <p class="muted">{d.status === 'ongoing' ? 'Ongoing research, code coming soon.' : 'Not public.'}</p>
+        )}
+      </aside>
+    </div>
+
+    <nav class="next" aria-label="Next project">
+      <p class="eyebrow">Next project</p>
+      <div class="grid grid--3"><ProjectCard project={next} /></div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .project-page { padding-top: 2.5rem; }
+  .back { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; color: var(--text-muted); font-size: .92rem; margin-bottom: 1.75rem; }
+  .back:hover { color: var(--accent-strong); }
+  .badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); max-width: 22ch; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 2.5rem; margin-top: 2.5rem; align-items: start; }
+  .body { margin-top: 2rem; font-size: 1.07rem; }
+  .meta { position: sticky; top: 5.5rem; padding: 1.4rem; }
+  .meta:hover { transform: none; }
+  .meta__h { font-size: .75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 .7rem; }
+  .meta__h:not(:first-child) { margin-top: 1.5rem; }
+  .stars { font-family: var(--font-mono); font-size: .8rem; color: var(--text-muted); }
+  .next { margin-top: 5rem; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .meta { position: static; } }
+</style>

@@ -1,0 +1,70 @@
+---
+/**
+ * Ctrl/Cmd+K quick search over pages, projects, and publications.
+ * The index is built at compile time; filtering runs in scripts/palette.ts.
+ */
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { nav } from '../site.config';
+import { url } from '../lib/url';
+
+const projects = await getCollection('projects');
+const pubs = await getCollection('publications');
+
+const items = [
+  ...nav.map((n) => ({ group: 'Pages', title: n.label, hint: '', href: url(n.href) })),
+  { group: 'Pages', title: 'News', hint: 'All updates', href: url('news') },
+  ...projects
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((p) => ({ group: 'Projects', title: p.data.title, hint: p.data.tools.slice(0, 3).join(' · '), href: url(`research/${p.id}`) })),
+  ...pubs
+    .sort((a, b) => b.data.year - a.data.year)
+    .map((p) => ({ group: 'Publications', title: p.data.title, hint: `${p.data.venueShort} ${p.data.year}`, href: url(`publications#${p.id}`) })),
+];
+---
+<dialog class="palette" data-palette aria-label="Search the site">
+  <div class="palette__search">
+    <Icon name="search" size={20} />
+    <input
+      type="search"
+      placeholder="Search pages, projects, papers…"
+      aria-label="Search"
+      autocomplete="off"
+      spellcheck="false"
+      data-palette-input
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-results"
+    />
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="palette__results" id="palette-results" role="listbox" data-palette-results></ul>
+  <p class="palette__empty" data-palette-empty hidden>No matches. Try “risk” or “ROS”.</p>
+  <footer class="palette__foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>Enter</kbd> to open</span></footer>
+  <script type="application/json" data-palette-index set:html={JSON.stringify(items)} />
+</dialog>
+
+<style>
+  .palette {
+    width: min(640px, calc(100% - 2rem)); max-height: min(560px, 80vh); padding: 0; margin: 12vh auto auto;
+    border: 1px solid var(--border); border-radius: 16px; background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .palette[open] { display: flex; flex-direction: column; animation: pal-in .18s var(--ease); }
+  .palette::backdrop { background: rgb(10 12 16 / 45%); backdrop-filter: blur(3px); }
+  @keyframes pal-in { from { opacity: 0; transform: translateY(-8px) scale(.98); } }
+  .palette__search { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--border); color: var(--text-muted); }
+  .palette__search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.05rem; color: var(--text); }
+  .palette__search input::-webkit-search-cancel-button { display: none; }
+  .palette__results { list-style: none; margin: 0; padding: .5rem; overflow-y: auto; }
+  .palette__results :global(.palette__group) { padding: .6rem .75rem .3rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+  .palette__results :global(a) {
+    display: flex; justify-content: space-between; gap: 1rem; padding: .65rem .75rem; border-radius: 10px;
+    text-decoration: none; color: var(--text);
+  }
+  .palette__results :global(a .hint) { color: var(--text-muted); font-size: .82rem; white-space: nowrap; }
+  .palette__results :global(a[aria-selected='true']) { background: var(--accent-soft); color: var(--accent-strong); }
+  .palette__empty { padding: 1.5rem; margin: 0; color: var(--text-muted); text-align: center; }
+  .palette__foot { display: flex; gap: 1.25rem; padding: .6rem 1rem; border-top: 1px solid var(--border); font-size: .78rem; color: var(--text-muted); }
+  .palette__foot kbd { margin-right: .2rem; }
+</style>

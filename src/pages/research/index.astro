@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const count = (v: string) => projects.filter((p) => [...p.data.tools, ...p.data.topics].includes(v)).length;
+const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', 'Multi-robot systems', 'Cognitive modeling'].filter((f) => count(f) > 0);
+---
+<Base title="Research" description="Research projects by Mason O. Smith in risk-sensitive reinforcement learning, human-robot interaction, and cognitive modeling.">
+  <header class="container page-header">
+    <p class="eyebrow">Research</p>
+    <h1>Research</h1>
+    <p>
+      My objective is to create autonomous agents that are natural and effective partners by reasoning about how biased
+      humans truly think and behave. These agents avoid assuming convenient, idealized models of rational behavior, which
+      degrade both teamwork and performance. Understanding people this way makes automated decision-making in complex,
+      real-world environments more intelligent and more trustworthy.
+    </p>
+  </header>
+
+  <section class="container">
+    <div class="chips" role="group" aria-label="Filter projects" data-filter-group data-target="#projects" data-count="#project-count">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      {filters.map((f) => <button class="chip" type="button" data-filter={f} aria-pressed="false">{f} <span class="muted">{count(f)}</span></button>)}
+      <span class="sr-only" aria-live="polite" id="project-count"></span>
+    </div>
+    <div class="grid grid--3" id="projects">
+      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year);
+const hasPdf = Boolean(site.cvFile);
+---
+<Base title="CV" description="Curriculum vitae of Mason O. Smith.">
+  <header class="container page-header">
+    <p class="eyebrow">Curriculum vitae</p>
+    <h1>CV</h1>
+    <p>A quick summary is below. The full CV is available as a PDF.</p>
+    <div class="btn-row">
+      {hasPdf ? (
+        <a class="btn btn--primary" href={url(site.cvFile)} download><Icon name="download" /> Download CV (PDF)</a>
+      ) : (
+        <span class="btn btn--primary" aria-disabled="true"><Icon name="download" /> Updated CV coming soon</span>
+      )}
+      <a class="btn" href={`mailto:${site.email}?subject=CV%20request`}><Icon name="mail" /> Request by email</a>
+    </div>
+  </header>
+
+  <section class="container cv">
+    {hasPdf && (
+      <object class="cv__pdf card" data={url(site.cvFile)} type="application/pdf" aria-label="CV preview">
+        <p><a href={url(site.cvFile)}>Open the CV (PDF)</a></p>
+      </object>
+    )}
+
+    <div class="cv__grid">
+      <section class="card cv__block" data-reveal>
+        <h2>Education</h2>
+        <dl>
+          <dt>PhD, Systems Engineering <span class="muted">(candidate)</span></dt><dd>Arizona State University</dd>
+          <dt>MS, Engineering</dt><dd>Arizona State University · 2021</dd>
+          <dt>BSE, Engineering (Robotics)</dt><dd>Arizona State University · 2020</dd>
+          <dt>BS, Human Systems Engineering</dt><dd>Arizona State University · 2020</dd>
+        </dl>
+      </section>
+      <section class="card cv__block" data-reveal>
+        <h2>Research position</h2>
+        <dl>
+          <dt>HRI Team Lead</dt><dd>Robotics and Intelligent SystEms (RISE) Lab, ASU · five years</dd>
+        </dl>
+        <h2>Funding &amp; awards</h2>
+        <ul>
+          <li>Graduate Completion Fellowship (2026)</li>
+          <li>Best Student Paper Finalist, IEEE RO-MAN (2024)</li>
+          <li>NSF NRT Citizen-Centered Smart Cities &amp; Smart Living fellowship</li>
+          <li>Funded by AFOSR Trust &amp; Influence program</li>
+        </ul>
+      </section>
+      <section class="card cv__block" data-reveal>
+        <h2>Skills</h2>
+        <ul class="tags">
+          {['Python', 'PyTorch', 'CUDA', 'C++', 'ROS', 'MATLAB', 'JavaScript', 'AWS', 'UR5', 'Fetch', 'Motion capture', 'Human subjects research'].map((s) => <li class="tag">{s}</li>)}
+        </ul>
+      </section>
+      <section class="card cv__block" data-reveal>
+        <h2>Publications</h2>
+        <ol class="cv__pubs">
+          {pubs.map((p) => <li>{p.data.title} <span class="muted">({p.data.venueShort} {p.data.year})</span></li>)}
+        </ol>
+        <a href={url('publications')}>Full list with links →</a>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cv__pdf { display: block; width: 100%; height: 80vh; margin-bottom: 2rem; }
+  .cv__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .cv__block { padding: 1.5rem; }
+  .cv__block:hover { transform: none; }
+  .cv__block h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+  .cv__block h2:not(:first-child) { margin-top: 1.5rem; }
+  dl { margin: 0; display: grid; gap: .2rem; }
+  dt { font-weight: 600; margin-top: .6rem; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0; color: var(--text-muted); font-size: .94rem; }
+  .cv__block ul:not(.tags), .cv__pubs { padding-left: 1.1rem; margin: 0 0 .75rem; font-size: .95rem; }
+  .cv__block li { margin-bottom: .35rem; }
+  @media (max-width: 760px) { .cv__grid { grid-template-columns: 1fr; } }
+</style>

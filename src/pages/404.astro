@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import BrandMark from '../components/BrandMark.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page not found">
+  <section class="container nf">
+    <BrandMark size={120} label="" />
+    <h1>404</h1>
+    <p class="lead">This page wandered off. Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search, or head home.</p>
+    <a class="btn btn--primary" href={url('')}>Back home</a>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; justify-items: center; text-align: center; gap: 1rem; padding-block: 6rem; }
+  @media (prefers-reduced-motion: no-preference) { .nf :global(.brand-mark__gear) { animation: spin 8s linear infinite; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

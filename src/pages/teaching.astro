@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entries = (await getCollection('teaching')).sort((a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf());
+const labels = { 'high-school': 'High school mentorship', undergraduate: 'Undergraduate mentorship', graduate: 'Graduate mentorship', lecture: 'Lecture', tutoring: 'Tutoring' } as const;
+const groups = [
+  { id: 'mentorship', label: 'Mentorship', cats: ['high-school', 'undergraduate', 'graduate'] },
+  { id: 'lectures', label: 'Lectures & tutoring', cats: ['lecture', 'tutoring'] },
+];
+const stats = [
+  { n: entries.filter((e) => ['high-school', 'undergraduate', 'graduate'].includes(e.data.category)).length, label: 'mentoring roles' },
+  { n: entries.filter((e) => e.data.category === 'lecture').length, label: 'guest & invited lectures' },
+  { n: '2019–', label: 'teaching and mentoring' },
+];
+---
+<Base title="Teaching" description="Mentorship, guest lectures, and tutoring by Mason O. Smith.">
+  <header class="container page-header">
+    <p class="eyebrow">Mentorship · Lectures · Tutoring</p>
+    <h1>Teaching &amp; mentoring</h1>
+    <p>From high school science fairs to graduate theses, I mentor students through research in robotics, machine learning, and human subjects studies.</p>
+  </header>
+
+  <section class="container">
+    <ul class="stats">
+      {stats.map((s, i) => <li data-reveal style={`--reveal-delay:${i * 80}ms`}><strong>{s.n}</strong><span>{s.label}</span></li>)}
+    </ul>
+
+    <div class="chips" role="group" aria-label="Filter entries" data-filter-group data-target="#teaching">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      {groups.map((g) => <button class="chip" type="button" data-filter={g.id} aria-pressed="false">{g.label}</button>)}
+    </div>
+
+    <ol class="entries" id="teaching">
+      {entries.map((e, i) => {
+        const group = groups.find((g) => g.cats.includes(e.data.category))!;
+        return (
+          <li class="entry" data-reveal data-filter-item data-filters={group.id} style={`--reveal-delay:${Math.min(i, 5) * 50}ms`}>
+            <time class="entry__date">{e.data.date}</time>
+            <div class="card entry__card">
+              <span class:list={['tag', { 'tag--accent': group.id === 'mentorship' }]}>{labels[e.data.category]}</span>
+              <h3>{e.data.title}</h3>
+              <p class="muted">{e.data.description}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0 0 2.5rem; }
+  .stats li { display: grid; padding: 1.25rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .stats strong { font-size: 2rem; letter-spacing: -0.03em; color: var(--accent-strong); line-height: 1.1; }
+  .stats span { color: var(--text-muted); font-size: .9rem; }
+  .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .entry { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; align-items: start; }
+  .entry__date { font-family: var(--font-mono); font-size: .85rem; color: var(--text-muted); padding-top: 1.3rem; text-align: right; }
+  .entry__card { padding: 1.25rem 1.4rem; }
+  .entry__card h3 { margin: .6rem 0 .35rem; }
+  .entry__card p { margin: 0; font-size: .96rem; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; gap: .4rem; }
+    .entry__date { text-align: left; padding-top: 0; }
+  }
+</style>
