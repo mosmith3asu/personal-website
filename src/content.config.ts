@@ -35,7 +35,7 @@ const publications = defineCollection({
     publisher: z.string().optional(),
     topics: z.array(z.string()).default([]),
     links: z
-      .object({ paper: z.url().optional(), doi: z.url().optional(), code: z.url().optional() })
+      .object({ paper: z.url().optional(), doi: z.url().optional(), code: z.url().optional(), preprint: z.url().optional() })
       .default({}),
     image: z.string().optional(),
   }),
