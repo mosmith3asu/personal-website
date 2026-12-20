@@ -6,6 +6,8 @@ status: ongoing
 tools: [Kotlin, Jetpack Compose, Gradle, Hilt, Room, GitHub Actions]
 topics: [UX design, Software engineering, Accessibility]
 github: https://github.com/mosmith3asu/oldschool-mmorpg-android-theme
+image: images/projects/satchel-android-launcher.png
+imageAlt: Wireframe of Satchel's lock screen
 ---
 
 Satchel turns an Android phone into a retro medieval-fantasy inventory: a 28-slot home screen, customizable tab bars, original pixel-art icons and a torch-lit lock screen. It runs fully offline.

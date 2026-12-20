@@ -16,7 +16,15 @@ const initials = title.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).
 ---
 <div class:list={['cover', { 'cover--large': large }]}>
   {image ? (
-    <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
+    image.endsWith('.gif') ? (
+      <picture>
+        {/* Animated GIFs show a still first frame (<name>-still.png) when reduced motion is requested. */}
+        <source media="(prefers-reduced-motion: reduce)" srcset={url(image.replace(/\.gif$/, '-still.png'))} />
+        <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
+      </picture>
+    ) : (
+      <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
+    )
   ) : (
     <svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {edges.map(([i, j]) => <line x1={pts[i].x} y1={pts[i].y} x2={pts[j].x} y2={pts[j].y} />)}
@@ -28,6 +36,7 @@ const initials = title.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).
 
 <style>
   .cover { aspect-ratio: 16 / 9; overflow: hidden; border-radius: calc(var(--radius) - 4px); background: radial-gradient(120% 120% at 0% 0%, var(--accent-soft), var(--surface-2) 70%); }
+  .cover picture { display: contents; }
   .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
   .cover--large { aspect-ratio: auto; max-height: 70vh; background: var(--surface); display: grid; place-items: center; }
   .cover--large img { height: auto; max-height: 70vh; object-fit: contain; }

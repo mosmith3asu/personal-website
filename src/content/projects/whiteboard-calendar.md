@@ -7,6 +7,8 @@ featured: true
 tools: [Python, Claude API, OpenCV, LangGraph, MCP, Raspberry Pi, Docker]
 topics: [LLM applications, Computer vision, Evaluation]
 github: https://github.com/mosmith3asu/llm-real2sim-calendar
+image: images/projects/whiteboard-calendar.gif
+imageAlt: A sticky note is added to the whiteboard, Claude reads it, and the event appears in Google Calendar
 ---
 
 I built wbcal, a hand-drawn whiteboard calendar that syncs itself to Google Calendar. A Raspberry Pi webcam watches the board, and OpenCV change detection triggers a read only when the ink has changed and the board has been still for 15 seconds. The cropped, deskewed board goes to the Claude API, which returns structured events in a versioned Pydantic contract.

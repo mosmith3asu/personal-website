@@ -5,7 +5,9 @@ order: 10
 status: complete
 tools: [Python, Jupyter, SolidWorks]
 topics: [Mechanism design, Robot dynamics, Bio-inspired robotics]
-github: https://github.com/mosmith3asu/mosmith3asu.github.io
+github: https://mosmith3asu.github.io/
+image: images/projects/jumping-robot-leg.jpg
+imageAlt: Kinematic diagram of the jumping robot leg
 ---
 
 A four-person team project in ASU's foldable robotics course (EGR 557, 2022). Inspired by the kangaroo rat, we designed a laminate (foldable) leg that passively dissipates landing energy and reaches a stable stance without active control.

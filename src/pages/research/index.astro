@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import CptDemo from '../../components/CptDemo.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const count = (v: string) => projects.filter((p) => [...p.data.tools, ...p.data.topics].includes(v)).length;
@@ -28,5 +29,9 @@ const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', '
     <div class="grid grid--3" id="projects">
       {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
     </div>
+  </section>
+
+  <section class="container section" id="demo">
+    <CptDemo />
   </section>
 </Base>
