@@ -27,7 +27,7 @@ const publications = defineCollection({
     venue: z.string(),
     venueShort: z.string(),
     year: z.number().int(),
-    type: z.enum(['journal', 'conference', 'workshop', 'preprint']),
+    type: z.enum(['journal', 'conference', 'workshop', 'preprint', 'thesis']),
     status: z.enum(['published', 'accepted', 'in-review']).default('published'),
     award: z.string().optional(),
     pages: z.string().optional(),
@@ -35,7 +35,7 @@ const publications = defineCollection({
     publisher: z.string().optional(),
     topics: z.array(z.string()).default([]),
     links: z
-      .object({ paper: z.url().optional(), doi: z.url().optional(), code: z.url().optional() })
+      .object({ paper: z.url().optional(), doi: z.url().optional(), code: z.url().optional(), preprint: z.url().optional() })
       .default({}),
     image: z.string().optional(),
   }),

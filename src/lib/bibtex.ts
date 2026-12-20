@@ -6,8 +6,8 @@ export function toBibtex(entry: CollectionEntry<'publications'>): string {
   const first = p.authors[0].split(' ').pop()!.toLowerCase().replace(/[^a-z]/g, '');
   const word = p.title.split(/\s+/).find((w) => w.length > 3)!.toLowerCase().replace(/[^a-z]/g, '');
   const key = `${first}${p.year}${word}`;
-  const kind = p.type === 'journal' ? 'article' : 'inproceedings';
-  const venueField = p.type === 'journal' ? 'journal' : 'booktitle';
+  const kind = { journal: 'article', thesis: 'mastersthesis', preprint: 'misc' }[p.type as string] ?? 'inproceedings';
+  const venueField = { journal: 'journal', thesis: 'school', preprint: 'howpublished' }[p.type as string] ?? 'booktitle';
   const authors = p.authors.map((a) => (a === 'et al.' ? 'others' : a)).join(' and ');
   const fields: [string, string | undefined][] = [
     ['title', `{${p.title}}`],

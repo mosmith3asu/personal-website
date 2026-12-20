@@ -8,7 +8,7 @@ const { paper, compact = false } = Astro.props;
 const p = paper.data;
 const me = 'M. O. Smith';
 const statusLabel = { published: '', accepted: 'Accepted', 'in-review': 'In review' }[p.status];
-const typeLabel = { journal: 'Journal', conference: 'Conference', workshop: 'Workshop', preprint: 'Preprint' }[p.type];
+const typeLabel = { journal: 'Journal', conference: 'Conference', workshop: 'Workshop', preprint: 'Preprint', thesis: 'Thesis' }[p.type];
 const filters = [String(p.year), typeLabel, ...p.topics].join('|');
 ---
 <article class="card paper" id={paper.id} data-reveal data-filter-item data-filters={filters}>
@@ -31,6 +31,7 @@ const filters = [String(p.year), typeLabel, ...p.topics].join('|');
       <div class="paper__actions">
         {p.links.paper && <a class="btn btn--sm" href={p.links.paper}><Icon name="doc" /> Paper</a>}
         {p.links.doi && <a class="btn btn--sm" href={p.links.doi}><Icon name="external" /> DOI</a>}
+        {p.links.preprint && <a class="btn btn--sm" href={p.links.preprint}><Icon name="doc" /> Preprint</a>}
         {p.links.code && <a class="btn btn--sm" href={p.links.code}><Icon name="github" /> Code</a>}
         <button class="btn btn--sm" type="button" data-copy={toBibtex(paper)}><Icon name="copy" /> <span>BibTeX</span></button>
       </div>

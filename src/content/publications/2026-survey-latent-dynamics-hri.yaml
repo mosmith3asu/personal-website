@@ -4,8 +4,10 @@ venue: Wiley Advanced Robotics Research
 venueShort: Adv. Robot. Res.
 year: 2026
 type: journal
-status: accepted
+status: published
 topics: [HRI, Latent dynamics, Survey]
 links:
-  paper: https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.175459948.88124600/v2
+  paper: https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500194
+  doi: https://doi.org/10.1002/adrr.202500194
+  preprint: https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.175459948.88124600/v2
 image: images/publications/2026-survey-latent-dynamics-hri.jpg

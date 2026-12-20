@@ -2,10 +2,10 @@
 export const site = {
   name: 'Mason O. Smith',
   shortName: 'Mason Smith',
-  title: 'PhD Candidate, Systems Engineering · Human-Robot Interaction & AI',
+  title: 'PhD, Systems Engineering · Human-Robot Interaction & AI',
   tagline: 'I build autonomous agents that understand how real, biased humans decide.',
   description:
-    'Mason O. Smith is a PhD candidate at Arizona State University researching human-robot interaction, multi-agent reinforcement learning, and cognitive models of human decision-making.',
+    'Mason O. Smith holds a PhD in Systems Engineering from Arizona State University and researches human-robot interaction, multi-agent reinforcement learning, and cognitive models of human decision-making.',
   /** Shown in the hero. Confirm wording before launch. */
   openTo: 'Open to research and engineering roles in human-robot interaction, reinforcement learning, and human-centered AI.',
   email: 'mosmith3@asu.edu',
