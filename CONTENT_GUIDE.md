@@ -95,3 +95,8 @@ A list of artworks for the Personal page with `id`, `order`, `title`, `caption`,
 
 Name, tagline, "open to" line, email, profile links, and `cvFile`. To publish the CV, put the PDF in
 `public/` (for example `public/cv.pdf`) and set `cvFile: 'cv.pdf'`.
+
+`public/cv.pdf` is generated: a workflow in the private `mosmith3asu/cv-working` repo builds the web
+version of the CV (no phone number, references on request) from `main.tex` and commits it straight to
+`main` here whenever the CV changes. Mason approved this as the one change that skips a PR. Edit the CV
+in `cv-working`, not here.
