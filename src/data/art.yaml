@@ -1,36 +1,44 @@
 # Artwork shown on the Personal page. Put images in public/images/art/ and set `image`.
 - id: a-new-lease
   order: 1
+  image: images/art/a-new-lease.jpg
   title: A New Lease
   caption: Original work based on the story of my late grandfather's last hunting trip. After hours of tracking a deer through the snow, he looked upon it resting and, captured by the beauty of life, put down his rifle and never picked it up again. He cited this moment as a major source of his philosophy of gratitude, respect, and self-actualization.
 - id: freudian-gaze
   order: 2
+  image: images/art/freudian-gaze.jpg
   title: Freudian Gaze
   caption: Based on Sigmund Freud's famous 1921 portrait.
 - id: static
   order: 3
+  image: images/art/static.jpg
   title: Static
   caption: Original drawing.
 - id: devils-details
   order: 4
+  image: images/art/devils-details.jpg
   title: Devil's Details
   caption: Based on a reference photo by David Romero.
   creditLabel: David Romero
   creditUrl: https://www.pinterest.com/david_ramiro/
 - id: a-duchenne-dream
   order: 5
+  image: images/art/a-duchenne-dream.jpg
   title: A Duchenne Dream
   caption: Based on photos from Duchenne's research on emotion.
 - id: breath
   order: 6
+  image: images/art/breath.jpg
   title: Breath
   caption: Self portrait.
 - id: rugged-old-man
   order: 7
+  image: images/art/rugged-old-man.jpg
   title: Rugged Old Man
   caption: Original drawing.
 - id: missing-creative-title-1
   order: 8
+  image: images/art/missing-creative-title-1.jpg
   title: 'Missing Creative Title #1'
   caption: Based on a reference photo by Jacie Ru.
   creditLabel: Jacie Ru

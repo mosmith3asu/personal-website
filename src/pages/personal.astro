@@ -5,7 +5,12 @@ import { url } from '../lib/url';
 
 const art = (await getCollection('art')).sort((a, b) => a.data.order - b.data.order);
 // Outdoor photos: drop files into public/images/personal/ and list them here.
-const outdoorPhotos: { src: string; alt: string }[] = [];
+const outdoorPhotos: { src: string; alt: string }[] = [
+  { src: 'images/personal/outdoors-1.jpg', alt: 'Mason sitting on a fallen log at a forest campsite' },
+  { src: 'images/personal/outdoors-2.jpg', alt: 'Mason hiking beneath a rock overhang' },
+  { src: 'images/personal/outdoors-3.jpg', alt: 'Mason outdoors at dusk beside a candle' },
+  { src: 'images/personal/outdoors-4.jpg', alt: 'Mason hiking on a road below granite cliffs' },
+];
 ---
 <Base title="Personal" description="Outdoors and art: the person behind the research.">
   <header class="container page-header">
@@ -88,10 +93,10 @@ const outdoorPhotos: { src: string; alt: string }[] = [];
 
 <style>
   .outdoors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem; align-items: center; }
-  .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
-  .photos img, .photo-placeholder { aspect-ratio: 3 / 4; width: 100%; object-fit: cover; border-radius: var(--radius); }
+  .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+  .photos img, .photo-placeholder { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: var(--radius); }
   .photo-placeholder { display: grid; place-items: end start; padding: .9rem; background: linear-gradient(160deg, var(--accent-soft), var(--surface-2)); color: var(--text-muted); font-family: var(--font-mono); font-size: .8rem; }
-  .photos > :nth-child(2) { transform: translateY(1.5rem); }
+  .photos > :nth-child(even) { transform: translateY(1.5rem); }
   @media (max-width: 860px) { .outdoors { grid-template-columns: 1fr; } }
 
   .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1.25rem; }

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
 
 const entries = (await getCollection('teaching')).sort((a, b) => b.data.sortDate.valueOf() - a.data.sortDate.valueOf());
 const labels = { 'high-school': 'High school mentorship', undergraduate: 'Undergraduate mentorship', graduate: 'Graduate mentorship', lecture: 'Lecture', tutoring: 'Tutoring' } as const;
@@ -22,6 +23,10 @@ const stats = [
   </header>
 
   <section class="container">
+    <div class="photos" data-reveal>
+      <img src={url('images/teaching/lectures.jpg')} alt="Mason giving a lecture" loading="lazy" />
+      <img src={url('images/teaching/mentorship.jpg')} alt="Mason mentoring a student next to a robot arm" loading="lazy" />
+    </div>
     <ul class="stats">
       {stats.map((s, i) => <li data-reveal style={`--reveal-delay:${i * 80}ms`}><strong>{s.n}</strong><span>{s.label}</span></li>)}
     </ul>
@@ -50,6 +55,8 @@ const stats = [
 </Base>
 
 <style>
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+  .photos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; list-style: none; padding: 0; margin: 0 0 2.5rem; }
   .stats li { display: grid; padding: 1.25rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
   .stats strong { font-size: 2rem; letter-spacing: -0.03em; color: var(--accent-strong); line-height: 1.1; }

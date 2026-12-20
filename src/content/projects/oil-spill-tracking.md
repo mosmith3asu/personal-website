@@ -6,6 +6,8 @@ status: complete
 tools: [MATLAB]
 topics: [Multi-robot systems, Swarms]
 github: https://github.com/mosmith3asu/MultiRobotSystems
+image: images/projects/oil-spill-tracking.jpg
+imageAlt: Simulated robot trajectories converging on an oil spill
 ---
 
 A MATLAB simulation of a six-robot swarm that finds a spreading oil spill and then spreads out along its edge to track it. It runs in two stages:

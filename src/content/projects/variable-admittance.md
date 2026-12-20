@@ -7,6 +7,8 @@ featured: true
 tools: [Python, C++, ROS, UR5]
 topics: [Reinforcement learning, Physical HRI, Control]
 github: https://github.com/mosmith3asu/EEE598_FuzzyQLearning
+image: images/projects/variable-admittance.jpg
+imageAlt: Human guiding a UR5 robot arm in a co-manipulation task
 ---
 
 This project proposes a human and robot (UR5) task where the agents are physically coupled and the robot must provide smooth co-manipulation to reach the unknown human goal.
