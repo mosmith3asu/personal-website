@@ -6,6 +6,8 @@ status: complete
 tools: [Python, PyGame]
 topics: [Cognitive modeling, Decision making]
 github: https://github.com/mosmith3asu/DFT_Blackjack-master
+image: images/projects/dft-blackjack.jpg
+imageAlt: Modified blackjack game used in the time-pressure study
 ---
 
 Decision Field Theory (DFT) is a model of cognitive decision-making that predicts the choice probability and response time of human decisions under risk and uncertainty.

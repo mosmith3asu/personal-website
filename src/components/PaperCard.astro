@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from './Icon.astro';
 import { toBibtex } from '../lib/bibtex';
+import { url } from '../lib/url';
 interface Props { paper: CollectionEntry<'publications'>; compact?: boolean }
 const { paper, compact = false } = Astro.props;
 const p = paper.data;
@@ -35,10 +36,13 @@ const filters = [String(p.year), typeLabel, ...p.topics].join('|');
       </div>
     )}
   </div>
+  {!compact && p.image && <img class="paper__thumb" src={url(p.image)} alt="" loading="lazy" decoding="async" />}
 </article>
 
 <style>
   .paper { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding: 1.4rem 1.5rem; }
+  .paper:has(.paper__thumb) { grid-template-columns: 4.5rem 1fr 200px; }
+  .paper__thumb { width: 200px; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: var(--radius-sm); border: 1px solid var(--border); background: #fff; align-self: center; }
   .paper__year { font-family: var(--font-mono); font-weight: 600; font-size: .95rem; color: var(--accent-strong); padding-top: .15rem; }
   .paper__badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
   .award { display: inline-flex; align-items: center; gap: .3rem; }
@@ -50,5 +54,6 @@ const filters = [String(p.year), typeLabel, ...p.topics].join('|');
   .paper__venue { font-size: .9rem; font-style: italic; margin-bottom: .9rem; }
   .paper__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
   :global(.btn--sm) { padding: .45rem .8rem; font-size: .84rem; }
-  @media (max-width: 560px) { .paper { grid-template-columns: 1fr; gap: .25rem; } }
+  @media (max-width: 860px) { .paper:has(.paper__thumb) { grid-template-columns: 4.5rem 1fr; } .paper__thumb { display: none; } }
+  @media (max-width: 560px) { .paper, .paper:has(.paper__thumb) { grid-template-columns: 1fr; gap: .25rem; } }
 </style>
