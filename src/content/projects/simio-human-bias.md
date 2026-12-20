@@ -6,6 +6,8 @@ status: complete
 tools: [Simio]
 topics: [Simulation, Prospect theory, Human modeling]
 github: https://github.com/mosmith3asu/simio-human-bias
+image: images/projects/simio-human-bias.png
+imageAlt: Simio model of the restaurant kitchen system
 ---
 
 A course project for ASU's EGR 608 Advanced Simulation (2023). I built a Simio discrete-event queuing model of a restaurant kitchen in which workers are rational, pessimistic or optimistic, with their biases modeled through Prelec probability weighting from Cumulative Prospect Theory.

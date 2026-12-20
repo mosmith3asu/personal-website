@@ -40,7 +40,11 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
         <ul class="tags">{d.tools.map((t) => <li class="tag">{t}</li>)}</ul>
         <h2 class="meta__h">Code</h2>
         {d.github ? (
-          <a class="btn" href={d.github}><Icon name="github" /> View on GitHub {repo && <span class="stars" data-gh-stars={repo} hidden></span>}</a>
+          repo ? (
+            <a class="btn" href={d.github}><Icon name="github" /> View on GitHub <span class="stars" data-gh-stars={repo} hidden></span></a>
+          ) : (
+            <a class="btn" href={d.github}><Icon name="external" /> View project site</a>
+          )
         ) : (
           <p class="muted">{d.status === 'ongoing' ? 'Ongoing research, code coming soon.' : 'Not public.'}</p>
         )}

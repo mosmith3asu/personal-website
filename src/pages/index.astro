@@ -6,7 +6,6 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import PaperCard from '../components/PaperCard.astro';
 import NewsTimeline from '../components/NewsTimeline.astro';
-import CptDemo from '../components/CptDemo.astro';
 import { site } from '../site.config';
 import { url } from '../lib/url';
 
@@ -92,11 +91,6 @@ const highlights = [
     <div class="grid grid--3">
       {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
     </div>
-  </section>
-
-  <!-- Interactive -->
-  <section class="container section section--tight" id="demo">
-    <CptDemo />
   </section>
 
   <!-- Publications + News -->
