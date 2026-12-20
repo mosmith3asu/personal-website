@@ -48,10 +48,12 @@ topics: [Reinforcement learning, Prospect theory]   # drive the filter chips on 
 github: https://github.com/owner/repo               # optional; shows a button with live stars
 image: images/projects/risky-overcooked.png         # optional; path inside public/
 imageAlt: Two agents coordinating in a kitchen with puddles
+imageStill: images/projects/still.png             # optional; shown instead of a GIF when reduced motion is on
 ---
 Full description in Markdown. Keep paragraphs short.
 ```
 
+`image` can also be a full https URL. For a local GIF, add `<name>-still.png` next to it (or set `imageStill`) for visitors who turn off motion.
 Without an `image`, the card shows a generated cover. Recommended image size: 1600×900 (16:9).
 
 ## Publications: `src/content/publications/`
