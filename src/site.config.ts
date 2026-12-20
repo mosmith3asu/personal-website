@@ -17,7 +17,7 @@ export const site = {
     linkedin: '', // add your LinkedIn URL to show the icon
   },
   /** Set to the file name in public/ once the updated CV is uploaded, e.g. 'cv.pdf'. */
-  cvFile: '' as string,
+  cvFile: 'cv.pdf' as string,
   keywords: ['Reinforcement learning', 'Trust', 'Cognitive decision-making', 'Game theory', 'Human-robot interaction'],
 };
 
