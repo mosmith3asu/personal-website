@@ -1,7 +1,7 @@
 ---
 title: Modeling Human Decisions Under Time Pressure with Decision Field Theory
 summary: Fit a Decision Field Theory model to human choices in a modified blackjack game played under varying time pressure.
-order: 6
+order: 7
 status: complete
 tools: [Python, PyGame]
 topics: [Cognitive modeling, Decision making]

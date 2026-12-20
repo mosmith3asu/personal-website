@@ -1,7 +1,7 @@
 ---
 title: Learning Variable Admittance for Human-Robot Co-Manipulation
 summary: Fuzzy Q-Learning tunes the damping of a variable admittance controller so a UR5 robot co-manipulates smoothly toward a human's unknown goal.
-order: 3
+order: 4
 status: complete
 featured: true
 tools: [Python, C++, ROS, UR5]

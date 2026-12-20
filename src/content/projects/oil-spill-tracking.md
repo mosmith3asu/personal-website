@@ -1,7 +1,7 @@
 ---
 title: Multi-Robot Oil Spill Perimeter Tracking
 summary: A six-robot MATLAB swarm that flocks to a spreading oil spill, then uses potential fields to spread out and track its edge.
-order: 5
+order: 6
 status: complete
 tools: [MATLAB]
 topics: [Multi-robot systems, Swarms]

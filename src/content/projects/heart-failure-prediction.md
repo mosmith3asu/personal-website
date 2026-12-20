@@ -1,7 +1,7 @@
 ---
 title: Model Comparison for Prediction of Heart Failure Death
 summary: Compared machine learning models for predicting death events in 299 heart failure patients from ~13 clinical features.
-order: 7
+order: 8
 status: complete
 tools: [Python]
 topics: [Machine learning, Healthcare]

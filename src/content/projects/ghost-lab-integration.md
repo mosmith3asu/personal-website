@@ -1,7 +1,7 @@
 ---
 title: Robotic System Integration at ASU's GHOST Lab
 summary: Led setup and integration of robots, motion capture, and networking for ASU's Center for Human, Artificial Intelligence and Robot Teaming (CHART).
-order: 4
+order: 5
 status: complete
 tools: [Motion capture, Ridgeback Husky + UR5, YuMi, Fetch, ROS]
 topics: [Systems integration, Robotics]
