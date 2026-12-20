@@ -32,7 +32,7 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
 
     <div class="layout">
       <div>
-        <ProjectCover id={project.id} title={d.title} image={d.image} alt={d.imageAlt} large />
+        <ProjectCover id={project.id} title={d.title} image={d.image} alt={d.imageAlt} still={d.imageStill} large />
         <div class="prose body"><Content /></div>
       </div>
       <aside class="card meta">

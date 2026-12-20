@@ -1,5 +1,5 @@
 ---
-title: Whiteboard Calendar That Syncs Itself
+title: Whiteboard Calendar that Syncs Itself
 summary: A Raspberry Pi camera reads a hand-drawn whiteboard calendar with a vision LLM and keeps Google Calendar in sync, with a study of reading accuracy per dollar.
 order: 3
 status: ongoing

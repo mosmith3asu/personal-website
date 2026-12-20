@@ -52,8 +52,9 @@ const projects = defineCollection({
     tools: z.array(z.string()).default([]),
     topics: z.array(z.string()).default([]),
     github: z.url().optional(),
-    image: z.string().optional(),
+    image: z.string().optional(), // path inside public/, or a full https URL
     imageAlt: z.string().optional(),
+    imageStill: z.string().optional(), // still image for a GIF when reduced motion is requested
   }),
 });
 

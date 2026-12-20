@@ -7,7 +7,7 @@ const { project: p, index = 0 } = Astro.props;
 const filters = [...p.data.tools, ...p.data.topics].join('|');
 ---
 <article class="card project" data-reveal data-filter-item data-filters={filters} style={`--reveal-delay:${(index % 3) * 70}ms`}>
-  <ProjectCover id={p.id} title={p.data.title} image={p.data.image} alt={p.data.imageAlt} />
+  <ProjectCover id={p.id} title={p.data.title} image={p.data.image} alt={p.data.imageAlt} still={p.data.imageStill} />
   <div class="project__body">
     <div class="project__status">
       {p.data.status === 'ongoing' ? <span class="tag tag--accent">● Ongoing</span> : null}

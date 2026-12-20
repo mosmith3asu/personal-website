@@ -3,9 +3,10 @@
  * Project image, or a generated cover when no image is set yet: a small
  * deterministic node graph seeded by the project's id.
  */
-interface Props { id: string; title: string; image?: string; alt?: string; large?: boolean }
-const { id, title, image, alt, large = false } = Astro.props;
+interface Props { id: string; title: string; image?: string; alt?: string; still?: string; large?: boolean }
+const { id, title, image, alt, still, large = false } = Astro.props;
 import { url } from '../lib/url';
+const src = (p: string) => (/^https?:\/\//.test(p) ? p : url(p));
 
 let seed = [...id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
@@ -18,9 +19,9 @@ const initials = title.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).
   {image ? (
     image.endsWith('.gif') ? (
       <picture>
-        {/* Animated GIFs show a still first frame (<name>-still.png) when reduced motion is requested. */}
-        <source media="(prefers-reduced-motion: reduce)" srcset={url(image.replace(/\.gif$/, '-still.png'))} />
-        <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
+        {/* Animated GIFs show a still image (imageStill, or <name>-still.png) when reduced motion is requested. */}
+        <source media="(prefers-reduced-motion: reduce)" srcset={src(still ?? image.replace(/\.gif$/, '-still.png'))} />
+        <img src={src(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
       </picture>
     ) : (
       <img src={url(image)} alt={alt ?? ''} loading="lazy" decoding="async" />
