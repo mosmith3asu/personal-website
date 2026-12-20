@@ -7,7 +7,7 @@ import { site } from '../site.config';
 import { url } from '../lib/url';
 
 const pubs = (await getCollection('publications')).sort((a, b) => b.data.year - a.data.year || a.id.localeCompare(b.id));
-const types = [...new Set(pubs.map((p) => ({ journal: 'Journal', conference: 'Conference', workshop: 'Workshop', preprint: 'Preprint' })[p.data.type]))];
+const types = [...new Set(pubs.map((p) => ({ journal: 'Journal', conference: 'Conference', workshop: 'Workshop', preprint: 'Preprint', thesis: 'Thesis' })[p.data.type]))];
 const jsonLd = pubs.map((p) => ({
   '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: p.data.title,
   author: p.data.authors.filter((a) => a !== 'et al.').map((name) => ({ '@type': 'Person', name })),

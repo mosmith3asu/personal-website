@@ -64,7 +64,7 @@ authors: [M. O. Smith, W. Zhang]       # use "M. O. Smith" exactly so it is bold
 venue: Full venue name (Acronym Year)
 venueShort: ICML
 year: 2025
-type: conference          # journal | conference | workshop | preprint
+type: conference          # journal | conference | workshop | preprint | thesis
 status: published         # published | accepted | in-review
 award: Best Paper Award   # optional
 volume: '14(2)'           # optional
@@ -74,6 +74,7 @@ links:
   paper: https://…        # optional
   doi: https://doi.org/…  # optional
   code: https://github.com/…   # optional
+  preprint: https://…     # optional; arXiv or TechRxiv copy of a published paper
 ```
 
 When a paper is accepted, also add a news item.
