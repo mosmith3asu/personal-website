@@ -49,6 +49,7 @@ github: https://github.com/owner/repo               # optional; shows a button w
 image: images/projects/risky-overcooked.png         # optional; path inside public/
 imageAlt: Two agents coordinating in a kitchen with puddles
 imageStill: images/projects/still.png             # optional; shown instead of a GIF when reduced motion is on
+youtube: 8EWYM9dkxX8     # optional; YouTube video id, embedded on the project page in place of the image
 ---
 Full description in Markdown. Keep paragraphs short.
 ```
