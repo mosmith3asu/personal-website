@@ -8,7 +8,7 @@ export const site = {
     'Mason O. Smith holds a PhD in Systems Engineering from Arizona State University and researches human-robot interaction, multi-agent reinforcement learning, and cognitive models of human decision-making.',
   /** Shown in the hero. Confirm wording before launch. */
   openTo: 'Open to research and engineering roles in human-robot interaction, reinforcement learning, and human-centered AI.',
-  email: 'mosmith3@asu.edu',
+  email: 'mosmith.personal@gmail.com',
   affiliation: 'Arizona State University',
   lab: { name: 'RISE Lab', url: '' },
   links: {
