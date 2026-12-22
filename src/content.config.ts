@@ -55,6 +55,7 @@ const projects = defineCollection({
     image: z.string().optional(), // path inside public/, or a full https URL
     imageAlt: z.string().optional(),
     imageStill: z.string().optional(), // still image for a GIF when reduced motion is requested
+    youtube: z.string().regex(/^[\w-]{11}$/, 'Use the 11-character YouTube video id, not the full link').optional(), // replaces the image on the project page
   }),
 });
 
