@@ -1,4 +1,6 @@
 ---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -16,6 +18,11 @@ export async function getStaticPaths() {
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+/** Size of a file in public/, shown next to its download link. A missing file fails the build. */
+const fileSize = (file: string) => {
+  const kb = statSync(join(process.cwd(), 'public', file)).size / 1000;
+  return kb < 1000 ? `${Math.round(kb)} KB` : `${(kb / 1000).toFixed(1)} MB`;
+};
 const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
 ---
 <Base title={d.title} description={d.summary}>
@@ -52,14 +59,27 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
       <aside class="card meta">
         <h2 class="meta__h">Tools</h2>
         <ul class="tags">{d.tools.map((t) => <li class="tag">{t}</li>)}</ul>
-        <h2 class="meta__h">Code</h2>
+        {d.downloads.length > 0 && (
+          <>
+            <h2 class="meta__h">Downloads</h2>
+            <ul class="downloads">
+              {d.downloads.map((f) => (
+                <li>
+                  <a href={url(f.file)} download><Icon name="download" size={16} /> {f.label}</a>
+                  <span class="muted">{[f.note, fileSize(f.file)].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {(d.github || d.downloads.length === 0) && <h2 class="meta__h">Code</h2>}
         {d.github ? (
           repo ? (
             <a class="btn" href={d.github}><Icon name="github" /> View on GitHub <span class="stars" data-gh-stars={repo} hidden></span></a>
           ) : (
             <a class="btn" href={d.github}><Icon name="external" /> View project site</a>
           )
-        ) : (
+        ) : d.downloads.length === 0 && (
           <p class="muted">{d.status === 'ongoing' ? 'Ongoing research, code coming soon.' : 'Not public.'}</p>
         )}
       </aside>
@@ -87,6 +107,9 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
   .meta:hover { transform: none; }
   .meta__h { font-size: .75rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin: 0 0 .7rem; }
   .meta__h:not(:first-child) { margin-top: 1.5rem; }
+  .downloads { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+  .downloads a { display: flex; align-items: center; gap: .45rem; font-weight: 600; }
+  .downloads span { display: block; font-size: .85rem; padding-left: calc(16px + .45rem); }
   .stars { font-family: var(--font-mono); font-size: .8rem; color: var(--text-muted); }
   .next { margin-top: 5rem; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .meta { position: static; } }

@@ -56,6 +56,9 @@ const projects = defineCollection({
     imageAlt: z.string().optional(),
     imageStill: z.string().optional(), // still image for a GIF when reduced motion is requested
     youtube: z.string().regex(/^[\w-]{11}$/, 'Use the 11-character YouTube video id, not the full link').optional(), // replaces the image on the project page
+    downloads: z
+      .array(z.object({ label: z.string(), file: z.string(), note: z.string().optional() })) // file: path inside public/
+      .default([]),
   }),
 });
 
