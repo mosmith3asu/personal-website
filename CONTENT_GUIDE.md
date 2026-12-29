@@ -10,7 +10,7 @@ missing or has the wrong type, `npm run check` and the PR build fail, and nothin
 ## Ground rules for automated updates
 
 1. **Open a pull request; never push to `main`.** Mason reviews and merges every change.
-2. Only add or edit files under `src/content/`, `src/data/`, and `public/images/`, unless a change is explicitly requested.
+2. Only add or edit files under `src/content/`, `src/data/`, `public/images/`, and `public/downloads/`, unless a change is explicitly requested.
 3. Only state facts from a verifiable source (an acceptance email, a published paper, a GitHub release, or Mason's own words). Do not invent metrics, dates, co-authors, or links.
 4. Voice: first person on long text ("I developed…"), short factual titles for news. Plain words, no hype ("groundbreaking", "revolutionary").
 5. Run `npm run check && npm run build` before opening the PR.
@@ -50,6 +50,10 @@ image: images/projects/risky-overcooked.png         # optional; path inside publ
 imageAlt: Two agents coordinating in a kitchen with puddles
 imageStill: images/projects/still.png             # optional; shown instead of a GIF when reduced motion is on
 youtube: 8EWYM9dkxX8     # optional; YouTube video id, embedded on the project page in place of the image
+downloads:               # optional; files in public/downloads/, listed on the project page with their size
+  - label: All files (ZIP)
+    file: downloads/my-project/files.zip
+    note: STL and STEP     # optional
 ---
 Full description in Markdown. Keep paragraphs short.
 ```
