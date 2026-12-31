@@ -1,6 +1,7 @@
 ---
 title: Satchel, a Retro Fantasy Android Launcher
 summary: An offline Android home screen and lock-screen live wallpaper themed like a medieval-fantasy MMO inventory, built with a full UX research and software quality process.
+section: product-design
 order: 9
 status: ongoing
 tools: [Kotlin, Jetpack Compose, Gradle, Hilt, Room, GitHub Actions]

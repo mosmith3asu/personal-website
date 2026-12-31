@@ -5,10 +5,12 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import CptDemo from '../../components/CptDemo.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const count = (v: string) => projects.filter((p) => [...p.data.tools, ...p.data.topics].includes(v)).length;
+const research = projects.filter((p) => p.data.section === 'research');
+const productDesign = projects.filter((p) => p.data.section === 'product-design');
+const count = (v: string) => research.filter((p) => [...p.data.tools, ...p.data.topics].includes(v)).length;
 const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', 'Multi-robot systems', 'Cognitive modeling'].filter((f) => count(f) > 0);
 ---
-<Base title="Research" description="Research projects by Mason O. Smith in risk-sensitive reinforcement learning, human-robot interaction, and cognitive modeling.">
+<Base title="Research" description="Research projects by Mason O. Smith in risk-sensitive reinforcement learning, human-robot interaction, and cognitive modeling, plus product design and development projects.">
   <header class="container page-header">
     <p class="eyebrow">Research</p>
     <h1>Research</h1>
@@ -27,7 +29,16 @@ const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', '
       <span class="sr-only" aria-live="polite" id="project-count"></span>
     </div>
     <div class="grid grid--3" id="projects">
-      {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+      {research.map((p, i) => <ProjectCard project={p} index={i} />)}
+    </div>
+  </section>
+
+  <section class="container section section--tight" id="product-design" aria-labelledby="product-design-title">
+    <div class="section-head" data-reveal>
+      <h2 id="product-design-title">Product Design &amp; Development</h2>
+    </div>
+    <div class="grid grid--3">
+      {productDesign.map((p, i) => <ProjectCard project={p} index={i} />)}
     </div>
   </section>
 
