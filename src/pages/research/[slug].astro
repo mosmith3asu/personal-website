@@ -10,14 +10,17 @@ import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-  return projects.map((project, i) => ({
-    params: { slug: project.id },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  return projects.map((project) => {
+    // "Next project" stays within the same section of /research.
+    const siblings = projects.filter((p) => p.data.section === project.data.section);
+    const next = siblings[(siblings.indexOf(project) + 1) % siblings.length];
+    return { params: { slug: project.id }, props: { project, next } };
+  });
 }
 const { project, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
+const isResearch = d.section === 'research';
 /** Size of a file in public/, shown next to its download link. A missing file fails the build. */
 const fileSize = (file: string) => {
   const kb = statSync(join(process.cwd(), 'public', file)).size / 1000;
@@ -27,10 +30,10 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
 ---
 <Base title={d.title} description={d.summary}>
   <article class="container project-page">
-    <a class="back" href={url('research')}><Icon name="back" /> All research</a>
+    <a class="back" href={url(isResearch ? 'research' : 'research#product-design')}><Icon name="back" /> {isResearch ? 'All research' : 'All product design'}</a>
     <header>
       <div class="badges">
-        {d.status === 'ongoing' && <span class="tag tag--accent">● Ongoing research</span>}
+        {d.status === 'ongoing' && <span class="tag tag--accent">● {isResearch ? 'Ongoing research' : 'Ongoing'}</span>}
         {d.topics.map((t) => <span class="tag">{t}</span>)}
       </div>
       <h1>{d.title}</h1>
@@ -80,7 +83,7 @@ const repo = d.github?.match(/github\.com\/([^/]+\/[^/]+)/)?.[1];
             <a class="btn" href={d.github}><Icon name="external" /> View project site</a>
           )
         ) : d.downloads.length === 0 && (
-          <p class="muted">{d.status === 'ongoing' ? 'Ongoing research, code coming soon.' : 'Not public.'}</p>
+          <p class="muted">{d.status === 'ongoing' ? `Ongoing${isResearch ? ' research' : ''}, code coming soon.` : 'Not public.'}</p>
         )}
       </aside>
     </div>

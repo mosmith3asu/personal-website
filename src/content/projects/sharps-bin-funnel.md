@@ -1,6 +1,7 @@
 ---
 title: Sharps Bin Funnel for Pill Bottles
 summary: A 3D-printed bin that funnels used pen needles and lancets into an empty pill bottle, then releases the full bottle without anyone reaching inside.
+section: product-design
 order: 4.5
 status: complete
 tools: [Claude 3D Builds, CAD, 3D printing, PETG]

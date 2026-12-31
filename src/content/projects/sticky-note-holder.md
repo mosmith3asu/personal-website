@@ -1,6 +1,7 @@
 ---
 title: Magnetic Sticky Note Holder
 summary: A 3D-printed holder that keeps a pad of sticky notes on a whiteboard. A rubber band pulls the faceplate in as the notes run out, so the pad stays flat.
+section: product-design
 order: 4.6
 status: ongoing
 tools: [Claude 3D Builds, CAD, 3D printing, PETG]

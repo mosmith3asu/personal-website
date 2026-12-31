@@ -46,6 +46,7 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
+    section: z.enum(['research', 'product-design']).default('research'), // which part of /research lists it
     order: z.number().default(100),
     status: z.enum(['ongoing', 'complete']).default('complete'),
     featured: z.boolean().default(false),

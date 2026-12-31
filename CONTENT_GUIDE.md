@@ -32,19 +32,25 @@ featured: false                  # optional
 Optional extra sentence or two shown under the title.
 ```
 
-## Research projects: `src/content/projects/`
+## Projects: `src/content/projects/`
 
 One Markdown file per project. The file name becomes the URL: `research/<file-name>`.
+
+The Research page lists projects in two sections, set by `section`:
+
+- `research` (the default): research projects, under "Research".
+- `product-design`: products and apps, under "Product Design & Development". **All 3D printed projects go here.**
 
 ```md
 ---
 title: Risk-Sensitive Coordination in Risky Overcooked
 summary: One or two sentences shown on the project card.
-order: 1                 # lower numbers show first
+section: research        # research | product-design (all 3D printed projects)
+order: 1                 # lower numbers show first, within the section
 status: complete         # complete | ongoing
 featured: true           # featured projects appear on the home page (top 3 by order)
 tools: [Python, PyTorch, ROS]
-topics: [Reinforcement learning, Prospect theory]   # drive the filter chips on /research
+topics: [Reinforcement learning, Prospect theory]   # drive the filter chips in the Research section
 github: https://github.com/owner/repo               # optional; shows a button with live stars
 image: images/projects/risky-overcooked.png         # optional; path inside public/
 imageAlt: Two agents coordinating in a kitchen with puddles
