@@ -33,10 +33,6 @@ const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', '
     </div>
   </section>
 
-  <section class="container section" id="demo">
-    <CptDemo />
-  </section>
-
   <section class="container section section--tight" id="product-design" aria-labelledby="product-design-title">
     <div class="section-head" data-reveal>
       <h2 id="product-design-title">Product Design &amp; Development</h2>
@@ -44,5 +40,9 @@ const filters = ['Reinforcement learning', 'Prospect theory', 'ROS', 'Python', '
     <div class="grid grid--3">
       {productDesign.map((p, i) => <ProjectCard project={p} index={i} />)}
     </div>
+  </section>
+
+  <section class="container section" id="demo">
+    <CptDemo />
   </section>
 </Base>
